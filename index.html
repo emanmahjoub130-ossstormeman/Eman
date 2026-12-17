@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eman Luxury Beauty Store</title>
+<meta name="description" content="Eman Luxury Beauty Store: lipstick, face cream, serum, mukhammaria and oil perfume. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3a1230; --plum-d:#27091f; --rose:#c98a7c; --rose-d:#a96c5e; --blush:#fbf2f2; --white:#fff;
+  --ink:#2a1626; --muted:#7a6572; --line:#ecdcdc; --wa:#1fa855;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--sans);color:var(--ink);background:var(--blush);line-height:1.6}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--plum);color:var(--white)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.5rem;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-family:var(--sans);font-weight:400;font-size:.72rem;color:#e6c7c0;letter-spacing:.06em}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;font-size:.95rem}
+nav a:hover{color:#f0cfc8}
+.cart-btn{background:var(--rose);color:var(--plum-d);border:0;border-radius:999px;padding:8px 16px;font-weight:600}
+.cart-btn:hover{background:#d99d90}
+@media(max-width:560px){nav a{display:none}}
+
+/* Hero */
+.hero{background:var(--plum);color:var(--white);padding:70px 0 84px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02}
+.hero p{margin:18px 0 28px;max-width:44ch;color:#ead3ce;font-size:1.08rem}
+.btn{display:inline-block;background:var(--rose);color:var(--plum-d);text-decoration:none;font-weight:600;border:0;border-radius:8px;padding:13px 26px}
+.btn:hover{background:#d99d90}
+.palette{display:flex;gap:0;height:260px;align-items:flex-end;justify-content:center}
+.palette span{width:22%;border-radius:999px 999px 10px 10px;margin:0 -2px}
+.palette span:nth-child(1){height:60%;background:#b0324f}
+.palette span:nth-child(2){height:85%;background:var(--rose)}
+.palette span:nth-child(3){height:100%;background:#e9c9a0}
+.palette span:nth-child(4){height:72%;background:#7b2a5b}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.palette{height:140px}}
+
+/* Sections */
+section{padding:60px 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:7px 18px;font-weight:500;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.8rem}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-family:var(--serif);font-size:1.4rem;line-height:1.15}
+.cat{color:var(--muted);font-size:.85rem}
+.desc{color:var(--muted);font-size:.92rem;flex:1;margin-top:2px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.price{font-weight:600}
+.add{background:var(--plum);color:var(--white);border:0;border-radius:8px;padding:8px 14px;font-weight:500}
+.add:hover{background:var(--plum-d)}
+
+.about{background:var(--white);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin-bottom:14px;max-width:58ch}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{border-left:3px solid var(--rose);padding:2px 0 2px 14px}
+.facts strong{display:block}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:500;font-size:.92rem;display:grid;gap:5px}
+input,textarea{font:inherit;padding:11px 12px;border:1px solid #cdb6bb;border-radius:8px;background:var(--white)}
+textarea{min-height:100px;resize:vertical}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:var(--white);border:0;border-radius:8px;padding:13px 22px;font-weight:600;text-decoration:none}
+.wa-btn:hover{background:#188a46}
+
+footer{background:var(--plum-d);color:#dcc3c0;padding:34px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(410px,100%);background:var(--blush);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0;font-size:1.8rem}
+.close{background:none;border:0;font-size:1.8rem;line-height:1;color:var(--ink)}
+.items{flex:1;overflow:auto;padding:6px 20px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .em{font-size:1.9rem;text-align:center}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:var(--white);border-radius:6px}
+.empty{color:var(--muted);padding:24px 0}
+.foot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:1.15rem}
+.foot .wa-btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.hint{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top">Eman Luxury Beauty Store<small>Makeup &amp; skincare</small></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-btn" id="openCart" aria-label="Open cart">Cart (<span id="count">0</span>)</button>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Beauty that feels like you</h1>
+        <p>Lipstick, face cream, serum and perfume oils from Eman Luxury Beauty Store. Choose your favorites and send your order straight to us on WhatsApp.</p>
+        <a class="btn" href="#shop">Shop now</a>
+      </div>
+      <div class="palette" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Our products</h2>
+      <p class="sub">Prices are in Sudanese pounds (SDG).</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2>About Eman Luxury Beauty Store</h2>
+        <p>Eman Luxury Beauty Store sells makeup and skincare you can trust, with fragrance favorites like mukhammaria and oil perfume to finish your routine.</p>
+        <p>There is no checkout form to fill in. Add your items to the cart, tap the WhatsApp button, and we confirm your order with you in the chat.</p>
+      </div>
+      <div class="facts">
+        <div><strong>Order on WhatsApp</strong>Your cart is sent to us as a ready-written message.</div>
+        <div><strong>Simple prices</strong>Every price is shown in SDG, no hidden steps.</div>
+        <div><strong>Personal service</strong>Ask us anything about a product before you buy.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <p class="sub">Write your message and it opens in WhatsApp.</p>
+      <form id="contactForm">
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button class="wa-btn" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Eman Luxury Beauty Store. All rights reserved.</span>
+    <span>WhatsApp: +249 117 182 626</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dhead"><h2>Your cart</h2><button class="close" id="closeCart" aria-label="Close cart">&times;</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="total"><span>Total</span><span id="total">0 SDG</span></div>
+    <a class="wa-btn" id="checkout" href="#" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
+    <p class="hint">Your order opens in WhatsApp. Send the message to confirm.</p>
+  </div>
+</aside>
+
+<script>
+/* ---------- Easy settings ---------- */
+const WHATSAPP = '249117182626';   // +249117182626, digits only
+const STORE = 'Eman Luxury Beauty Store';
+const PRODUCTS = [
+  {id:1, name:'Lipstick',    cat:'Makeup',    price:5000,  emoji:'💄', bg:'#f3d3da', desc:'Rich color with a smooth, comfortable finish.'},
+  {id:2, name:'Face cream',  cat:'Skincare',  price:10000, emoji:'🧴', bg:'#f4e4d4', desc:'Daily moisture for soft, healthy-looking skin.'},
+  {id:3, name:'Serum',       cat:'Skincare',  price:50000, emoji:'✨', bg:'#e7dcef', desc:'Concentrated care for glowing, even-looking skin.'},
+  {id:4, name:'Mukhammaria', cat:'Fragrance', price:7000,  emoji:'🌹', bg:'#f0d9c2', desc:'Traditional scent to wear and enjoy every day.'},
+  {id:5, name:'Oil perfume', cat:'Fragrance', price:5000,  emoji:'🌸', bg:'#f6dcd5', desc:'Long-lasting perfume oil in a small bottle.'}
+];
+/* ----------------------------------- */
+
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString('en-US') + ' SDG';
+let cart = {};
+let category = 'All';
+
+try { cart = JSON.parse(localStorage.getItem('eman-beauty-cart')) || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('eman-beauty-cart', JSON.stringify(cart)); } catch (e) {} };
+const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+function renderFilters(){
+  const cats = ['All', ...new Set(PRODUCTS.map(p => p.cat))];
+  $('filters').innerHTML = cats.map(c =>
+    `<button class="chip" aria-pressed="${c === category}" data-cat="${c}">${c}</button>`).join('');
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p => category === 'All' || p.cat === category);
+  $('grid').innerHTML = list.map(p => `
+    <article class="card">
+      <div class="thumb" style="background:${p.bg}" aria-hidden="true">${p.emoji}</div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <span class="cat">${p.cat}</span>
+        <p class="desc">${p.desc}</p>
+        <div class="row"><span class="price">${money(p.price)}</span>
+        <button class="add" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add to cart</button></div>
+      </div>
+    </article>`).join('');
+}
+function renderCart(){
+  const ids = Object.keys(cart).filter(id => cart[id] > 0 && PRODUCTS.some(p => p.id == id));
+  let total = 0, count = 0;
+  $('items').innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id), q = cart[id];
+    total += p.price * q; count += q;
+    return `<div class="item">
+      <div class="em" aria-hidden="true">${p.emoji}</div>
+      <div><strong>${p.name}</strong>
+        <div class="qty"><button data-dec="${id}" aria-label="Remove one ${p.name}">−</button>
+        <span>${q}</span><button data-inc="${id}" aria-label="Add one ${p.name}">+</button></div></div>
+      <div>${money(p.price * q)}</div></div>`;
+  }).join('') : '<p class="empty">Your cart is empty. Add a product from the shop.</p>';
+  $('count').textContent = count;
+  $('total').textContent = money(total);
+
+  const lines = ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return `- ${cart[id]} x ${p.name}: ${money(p.price * cart[id])}`;
+  });
+  const msg = `Hello ${STORE}, I would like to order:\n\n${lines.join('\n')}\n\nTotal: ${money(total)}\n\nName:\nDelivery address:`;
+  const btn = $('checkout');
+  btn.href = ids.length ? waLink(msg) : '#';
+  btn.setAttribute('aria-disabled', ids.length ? 'false' : 'true');
+  save();
+}
+function toggleCart(open){
+  $('drawer').classList.toggle('open', open);
+  $('overlay').classList.toggle('open', open);
+  $('drawer').setAttribute('aria-hidden', !open);
+  (open ? $('closeCart') : $('openCart')).focus();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.cat){ category = t.dataset.cat; renderFilters(); renderGrid(); }
+  if (t.dataset.add){ cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1; renderCart(); }
+  if (t.dataset.inc){ cart[t.dataset.inc]++; renderCart(); }
+  if (t.dataset.dec){ cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; renderCart(); }
+});
+$('openCart').onclick = () => toggleCart(true);
+$('closeCart').onclick = () => toggleCart(false);
+$('overlay').onclick = () => toggleCart(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleCart(false); });
+
+$('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  window.open(waLink(`Hello ${STORE}, my name is ${f.get('name')}.\n\n${f.get('message')}`), '_blank', 'noopener');
+});
+
+$('year').textContent = new Date().getFullYear();
+renderFilters(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
